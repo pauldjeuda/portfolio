@@ -28,6 +28,8 @@ const POSES = {
   modele:      {clip: 'Presente',     x: 172,  h: 735,  pied: 867,  tour: 8,   vue: [1.6, 1.1]},
   handihelper: {clip: 'Reflexion',    x: 1200, h: 1130, pied: 1262, tour: -22, vue: [1.2, 1.30]},
   projets:     {clip: 'Accueil',      x: 226,  h: 1090, pied: 1240, tour: 14,  vue: [1.3, 1.24]},
+  kiva:        {clip: 'Bras croises', x: 1205, h: 1090, pied: 1236, tour: -16, vue: [1.3, 1.24]},
+  locapharm:   {clip: 'Presente',     x: 205,  h: 880,  pied: 1012, tour: 12,  vue: [1.3, 1.24]},
   methode:     {clip: 'Pointe',       x: 1238, h: 1040, pied: 1168, tour: -10, vue: [1.3, 1.24]},
   formation:   {clip: 'Attente',      x: 455,  h: 405,  pied: 616,  tour: 40,  vue: [2.1, .96]},
   audela:      {clip: 'Basket',       x: 800,  h: 690,  pied: 846,  tour: 18,  vue: [2.1, .96]},
@@ -94,7 +96,7 @@ function prenom() {
 }
 document.fonts && document.fonts.ready.then(prenom);
 /* tablette et telephone : ou est le texte, ou est le personnage */
-const COTES = {accueil: -1, profil: -1, parcours: -1, methode: 1, expertises: 1, experience: -1, projets: -1, chatbot: 1, modele: -1, handihelper: 1, formation: 0, audela: -1, contact: 1};
+const COTES = {accueil: -1, profil: -1, parcours: -1, methode: 1, expertises: 1, experience: -1, projets: -1, kiva: 1, locapharm: -1, chatbot: 1, modele: -1, handihelper: 1, formation: 0, audela: -1, contact: 1};
 let G = {};
 function fenetres() {
   B = sondes[0].offsetHeight || innerHeight; V = sondes[1].offsetHeight || B; haut = V >= L * 1.05; racine.classList.toggle('haut', haut); racine.classList.toggle('cote', !haut);
@@ -277,7 +279,7 @@ function anime(dt) {
 /* ---------- 4. la boucle ---------- */
 const piste = $('.piste'), jeu = $('.jeu'), cartes = $$('.expertise'), missions = $$('.mission'), trait = $('.ligne i'), marches = $$('.marche'), liens = $$('.rubriques a');
 const iExp = scenes.findIndex(s => s.id === 'experience'), iJeu = scenes.findIndex(s => s.id === 'expertises'), iForm = scenes.findIndex(s => s.id === 'formation');
-const rub = {profil: 'profil', expertises: 'expertises', experience: 'experience', projets: 'projets', 'projet-dfr': 'projets', 'projet-sdn': 'projets', 'projet-sante': 'projets', 'projet-sites': 'projets', formation: 'formation'};
+const rub = {profil: 'profil', expertises: 'expertises', experience: 'experience', projets: 'projets', 'projet-dfr': 'projets', 'projet-sdn': 'projets', 'projet-sante': 'projets', 'projet-kiva': 'projets', 'projet-locapharm': 'projets', 'projet-sites': 'projets', formation: 'formation'};
 let dernier = 0, xPiste = 0, lents = 0;
 const local = i => suivi.t < i ? 0 : suivi.t > i ? 1 : suivi.p;
 function decor(dt, r, c) {
@@ -326,7 +328,8 @@ function boucle(ms) {
 }
 // extraits video : charges et lus seulement quand leur scene est a l'ecran
 const videos = $$('.film').map(v => ({v, i: scenes.findIndex(s => s.contains(v))}));
-function films() { for (const o of videos) { const ici = scene ? Math.abs(suivi.t - o.i) < .5 : o.i === courante; if (ici === o.on) continue; o.on = ici; if (calme) continue; if (ici) { if (!o.v.src) o.v.src = o.v.dataset.src; o.v.play().catch(() => {}); } else o.v.pause(); } }
+// images d'attente : chargees une section a l'avance, pas toutes a l'ouverture
+function films() { for (const o of videos) { if (o.v.dataset.poster && Math.abs((scene ? suivi.t : courante) - o.i) < 1.6) { o.v.poster = o.v.dataset.poster; delete o.v.dataset.poster; } const ici = scene ? Math.abs(suivi.t - o.i) < .5 : o.i === courante; if (ici === o.on) continue; o.on = ici; if (calme) continue; if (ici) { if (!o.v.src) o.v.src = o.v.dataset.src; o.v.play().catch(() => {}); } else o.v.pause(); } }
 const blocs = $$('.slot'), cadres = $$('.cadre');
 let rubrique; function majNav() { const n = rub[scenes[courante].id]; if (n !== rubrique) { rubrique = n; liens.forEach(a => a.hash === '#' + n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); } }
 

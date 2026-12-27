@@ -100,7 +100,7 @@ main{display:block;max-width:680px;margin:auto}
 .accueil-d .carte span{line-height:1.35} .onde{transform-box:fill-box;transform-origin:center;animation:onde 3.2s ease-in-out infinite} @keyframes onde{50%{transform:scale(1.07);opacity:.45}} @media (prefers-reduced-motion:reduce){.onde{animation:none}}
 .qui{display:flex;align-items:center;gap:16px;line-height:1.35} .qui img{width:84px;height:84px;border-radius:50%} .qui strong{display:block}
 .siege .film{height:100%;width:auto} .maille{display:block;width:100%} .resultats p{font-weight:600;line-height:1.35} .colis rect{fill:#0b3fb0} .c1{offset-path:path("M200 56L70 200");animation:colis 3s infinite} .c2{offset-path:path("M70 200H330");animation:colis 3s 1s infinite} .c3{offset-path:path("M330 200L200 56");animation:colis 3s 2s infinite} .colis rect{offset-rotate:0deg} @keyframes colis{0%{offset-distance:0;opacity:0}8%{opacity:1}30%{offset-distance:100%;opacity:1}36%,100%{offset-distance:100%;opacity:0}}
-.tel{width:min(230px,60%);justify-self:center} .tel .film{border-radius:34px;width:100%;background:#10151c}
+.tel{width:min(230px,60%);justify-self:center} .tel .film{border-radius:34px;width:100%;background:#10151c} .tel.nu .film{border-radius:30px;box-shadow:0 0 0 8px #10151c,0 0 0 10px #6f87ea,0 30px 60px rgba(6,9,30,.45)} .tel.nu{padding:10px 0}
 .sites{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%} .site{display:grid;gap:3px;padding:12px;line-height:1.3} .site .film{width:100%;height:auto;margin-bottom:6px;object-position:top} .site strong{font-size:19px} .site span{font-size:15px} .site{transition:transform .5s var(--sortie)} .site:hover{transform:translateY(-4px)}
 
 /* une carte passe au blanc quand elle est active */
@@ -187,8 +187,9 @@ html.patiente:not(.charge) .chargement{opacity:1;visibility:visible;left:50%;rig
 .gd .qui{margin-top:calc(8*var(--u))}
 .gd .siege{gap:calc(26*var(--u));align-items:center} .gd .siege .film{height:100%;width:auto} .gd .siege .mesure{max-width:6.6em;padding:0;align-self:flex-start;font-size:max(16px,21*var(--u))}
 .gd .resultats{left:calc(var(--o) + 440*var(--x));top:calc(330*var(--y));width:calc(480*var(--x))}
-.gd .projet-m{position:absolute;left:calc(var(--o) + 590*var(--x));width:calc(420*var(--x));top:54%;transform:translateY(-50%)}
-.gd .tel{position:absolute;right:calc(var(--o) + 90*var(--x));top:calc(130*var(--y));height:calc(700*var(--y))} .gd .tel{width:auto} .gd .tel .film{height:100%;width:auto}
+.gd .projet-m{position:absolute;left:calc(var(--o) + 590*var(--x));width:calc(372*var(--x));top:54%;transform:translateY(-50%)}
+.gd .tel{position:absolute;right:calc(var(--o) + 90*var(--x));--ht:min(700*var(--y),700*var(--x));top:calc(130*var(--y) + (700*var(--y) - var(--ht))/2);height:var(--ht)} .gd .tel{width:auto} .gd .tel .film{height:100%;width:auto}
+.gd .tel.nu{padding:0} .gd .tel.g{right:auto;left:calc(var(--o) + 90*var(--x))} .gd .projet-m.g{left:calc(var(--o) + 500*var(--x))}
 .gd .sites{grid-template-columns:1fr 1fr;gap:calc(16*var(--u))} .gd .site{padding:calc(12*var(--u))} .gd .methode-g{width:calc(800*var(--x));top:55%;gap:calc(14*var(--u))} .gd .site .film{height:calc(196*var(--y))}
 .gd .audela-g{width:calc(430*var(--x))} .gd .audela-d{left:calc(var(--o) + 1070*var(--x));width:calc(300*var(--x))}
 /* ---------- mise en scene (tablette et telephone) : memes scenes epinglees, memes trajets, le texte defile dans sa fenetre ---------- */
