@@ -1,0 +1,15 @@
+PORTFOLIO DE PAUL HERVE DJEUDA
+
+Voir le site : double-clique sur index.html. Aucune installation.
+
+Mettre en ligne
+Site statique : index.html est a la racine, sans etape de construction.
+- Vercel : Framework Preset « Other », aucune commande de build, dossier de sortie vide.
+- GitHub Pages : Settings > Pages > Deploy from a branch > master > / (root) > Save.
+
+Modifier
+- Les textes et les liens : index.html
+- Les couleurs et la mise en page : style.css
+- Le CV : remplace assets/CV_Djeuda_Tchapnga_Paul_Herve.pdf en gardant le meme nom.
+- Les animations : source/app.js, puis dans le dossier source : npm install, puis npm run construire
+  (POSES, en haut du fichier, regle la place et l'animation du personnage dans chaque scene).
