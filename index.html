@@ -111,8 +111,8 @@
 <div class="carte blanche resultats" data-r="2">
 <div class="carousel carousel--dfr" data-carousel role="region" aria-roledescription="carrousel" aria-label="Captures de DFR">
 <div class="carousel__viewport">
-<div class="carousel__slide is-active" data-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><img src="assets/dfr-accueil.webp" width="560" height="350" alt="Tableau de bord DFR avec appareils en ligne, fichiers partagés et progression de la synchronisation" /></div>
-<div class="carousel__slide" data-slide data-label="Conflits" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Conflits" aria-hidden="true"><img src="assets/dfr-conflits.webp" width="560" height="350" alt="Écran de résolution DFR comparant deux versions d&#39;un fichier et proposant de conserver les deux" /></div>
+<div class="carousel__slide is-active" data-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><button class="carousel__zoom" type="button" data-carousel-open aria-haspopup="dialog" aria-controls="carousel-viewer" aria-label="Agrandir la capture Accueil"><img src="assets/dfr-accueil.webp" width="560" height="350" data-large="assets/dfr-accueil-large.webp" alt="Tableau de bord DFR avec appareils en ligne, fichiers partagés et progression de la synchronisation" /><span class="carousel__expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg></span></button></div>
+<div class="carousel__slide" data-slide data-label="Conflits" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Conflits" aria-hidden="true"><button class="carousel__zoom" type="button" data-carousel-open aria-haspopup="dialog" aria-controls="carousel-viewer" aria-label="Agrandir la capture Conflits"><img src="assets/dfr-conflits.webp" width="560" height="350" data-large="assets/dfr-conflits-large.webp" alt="Écran de résolution DFR comparant deux versions d&#39;un fichier et proposant de conserver les deux" /><span class="carousel__expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg></span></button></div>
 </div>
 <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
 <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
@@ -143,8 +143,8 @@
 <div class="carte blanche plan" data-r="2">
 <div class="carousel carousel--sdn" data-carousel role="region" aria-roledescription="carrousel" aria-label="Aperçu d&#39;Atelier SDN">
 <div class="carousel__viewport">
-<div class="carousel__slide is-active" data-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><img src="assets/sdn-accueil.webp" width="560" height="504" alt="Page d&#39;accueil d&#39;Atelier SDN, avec l&#39;état du réseau, ses équipements et son trafic" /></div>
-<div class="carousel__slide" data-slide data-label="Topologie" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Topologie" aria-hidden="true"><img src="assets/sdn-topologie.webp" width="560" height="366" alt="Éditeur de topologie d&#39;Atelier SDN, avec trois switchs reliés à des machines virtuelles" /></div>
+<div class="carousel__slide is-active" data-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><button class="carousel__zoom" type="button" data-carousel-open aria-haspopup="dialog" aria-controls="carousel-viewer" aria-label="Agrandir la capture Accueil"><img src="assets/sdn-accueil.webp" width="560" height="504" data-large="assets/sdn-accueil-large.webp" alt="Page d&#39;accueil d&#39;Atelier SDN, avec l&#39;état du réseau, ses équipements et son trafic" /><span class="carousel__expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg></span></button></div>
+<div class="carousel__slide" data-slide data-label="Topologie" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Topologie" aria-hidden="true"><button class="carousel__zoom" type="button" data-carousel-open aria-haspopup="dialog" aria-controls="carousel-viewer" aria-label="Agrandir la capture Topologie"><img src="assets/sdn-topologie.webp" width="560" height="366" data-large="assets/sdn-topologie-large.webp" alt="Éditeur de topologie d&#39;Atelier SDN, avec trois switchs reliés à des machines virtuelles" /><span class="carousel__expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg></span></button></div>
 </div>
 <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
 <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
@@ -272,6 +272,13 @@
 </div>
 </section>
 </main>
+<dialog class="carousel-viewer" id="carousel-viewer" data-carousel-viewer aria-label="Capture agrandie">
+<button class="carousel-viewer__close" type="button" data-viewer-close aria-label="Fermer l&#39;aperçu agrandi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+<button class="carousel-viewer__arrow carousel-viewer__arrow--prev" type="button" data-viewer-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+<img class="carousel-viewer__image" data-viewer-image alt="" />
+<button class="carousel-viewer__arrow carousel-viewer__arrow--next" type="button" data-viewer-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+<span class="carousel-viewer__status" data-viewer-status aria-live="polite"></span>
+</dialog>
 <i class="sonde s" aria-hidden="true"></i><i class="sonde l" aria-hidden="true"></i>
 <canvas id="perso" aria-hidden="true"></canvas>
 <div class="chargement" role="status"><p><b class="pct">0&nbsp;%</b><i><u></u></i>Paul Hervé Djeuda<br>Full stack et sécurité</p></div>
