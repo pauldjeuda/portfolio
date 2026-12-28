@@ -1,7 +1,7 @@
 (() => {
-  document.querySelectorAll('[data-sdn-slider]').forEach(carousel => {
-    const slides = [...carousel.querySelectorAll('[data-sdn-slide]')];
-    const status = carousel.querySelector('[data-sdn-status]');
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const slides = [...carousel.querySelectorAll('[data-slide]')];
+    const status = carousel.querySelector('[data-carousel-status]');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0;
     let timer = 0;
@@ -31,11 +31,11 @@
       timer = window.setInterval(() => show(current + 1), 2000);
     }
 
-    carousel.querySelector('[data-sdn-prev]').addEventListener('click', () => {
+    carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => {
       show(current - 1);
       start();
     });
-    carousel.querySelector('[data-sdn-next]').addEventListener('click', () => {
+    carousel.querySelector('[data-carousel-next]').addEventListener('click', () => {
       show(current + 1);
       start();
     });

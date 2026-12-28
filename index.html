@@ -108,12 +108,23 @@
 <div class="cadre">
 <div class="slot" data-pose="modele" aria-hidden="true"></div>
 <div class="fen"><div class="flux">
-<div class="carte blanche resultats" data-r="2"><img class="capture" src="assets/dfr.webp" width="1100" height="560" loading="lazy" alt="Tableau de bord de DFR : trois ordinateurs en ligne, 48 fichiers partagés, synchronisation à 100 %"><p>Chaque machine garde une copie. Si l'une s'arrête, les autres continuent.</p></div>
+<div class="carte blanche resultats" data-r="2">
+<div class="carousel carousel--dfr" data-carousel role="region" aria-roledescription="carrousel" aria-label="Captures de DFR">
+<div class="carousel__viewport">
+<div class="carousel__slide is-active" data-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><img src="assets/dfr-accueil.webp" width="560" height="350" alt="Tableau de bord DFR avec appareils en ligne, fichiers partagés et progression de la synchronisation" /></div>
+<div class="carousel__slide" data-slide data-label="Conflits" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Conflits" aria-hidden="true"><img src="assets/dfr-conflits.webp" width="560" height="350" alt="Écran de résolution DFR comparant deux versions d&#39;un fichier et proposant de conserver les deux" /></div>
+</div>
+<button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+<button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+<span class="carousel__status" data-carousel-status aria-live="off">Accueil · 1 / 2</span>
+</div>
+<p>Le dossier reste disponible localement sur les autres ordinateurs, même si l’un est hors ligne.</p>
+</div>
 <div class="bloc projet-d">
 <p class="rubrique" data-r="0">Projet, systèmes et réseaux</p>
 <h2 data-r="1">Linux Distributed File Replicator</h2>
-<p data-r="2">Un outil qui réplique des fichiers entre plusieurs machines Debian en réseau maillé, sans serveur central.</p>
-<ul class="points" data-r="3"><li>Un tableau de bord web suit les machines et les journaux.</li><li>Les conflits entre deux versions d'un fichier y sont gérés.</li></ul>
+<p data-r="2">Un dossier partagé se synchronise entre 2 à 5 ordinateurs Linux, sans serveur central ni compte en ligne.</p>
+<ul class="points" data-r="3"><li>Le tableau de bord suit les appareils, les transferts et l’état de synchronisation.</li><li>En cas de modifications simultanées, les deux versions restent conservées pour permettre un choix.</li></ul>
 <div data-r="4"><ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li><li>TLS 1.3</li></ul></div>
 <p data-r="5"><a class="btn rose" href="https://github.com/pauldjeuda/DFR" target="_blank" rel="noopener">Voir sur GitHub</a></p>
 </div>
@@ -129,14 +140,16 @@
 <p class="rubrique" data-r="0">Projet, réseaux virtualisés</p>
 <h2 data-r="1">Web SDN Orchestration Platform</h2>
 <p data-r="2">Une plateforme web pour gérer tout un réseau virtualisé depuis un seul écran. L'administrateur n'a plus à intervenir sur chaque équipement : un contrôleur SDN central s'en charge.</p>
-<div class="carte blanche plan sdn-slider" data-r="2" data-sdn-slider role="region" aria-roledescription="carrousel" aria-label="Aperçu d’Atelier SDN">
-<div class="sdn-slider__viewport">
-<div class="sdn-slider__slide is-active" data-sdn-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><img src="assets/sdn-accueil.webp" width="560" height="504" alt="Page d’accueil d’Atelier SDN, avec l’état du réseau, ses équipements et son trafic" /></div>
-<div class="sdn-slider__slide" data-sdn-slide data-label="Topologie" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Topologie" aria-hidden="true"><img src="assets/sdn-topologie.webp" width="560" height="366" alt="Éditeur de topologie d’Atelier SDN, avec trois switchs reliés à des machines virtuelles" /></div>
+<div class="carte blanche plan" data-r="2">
+<div class="carousel carousel--sdn" data-carousel role="region" aria-roledescription="carrousel" aria-label="Aperçu d&#39;Atelier SDN">
+<div class="carousel__viewport">
+<div class="carousel__slide is-active" data-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><img src="assets/sdn-accueil.webp" width="560" height="504" alt="Page d&#39;accueil d&#39;Atelier SDN, avec l&#39;état du réseau, ses équipements et son trafic" /></div>
+<div class="carousel__slide" data-slide data-label="Topologie" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Topologie" aria-hidden="true"><img src="assets/sdn-topologie.webp" width="560" height="366" alt="Éditeur de topologie d&#39;Atelier SDN, avec trois switchs reliés à des machines virtuelles" /></div>
 </div>
-<button class="sdn-slider__arrow sdn-slider__arrow--prev" type="button" data-sdn-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
-<button class="sdn-slider__arrow sdn-slider__arrow--next" type="button" data-sdn-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
-<span class="sdn-slider__status" data-sdn-status aria-live="off">Accueil · 1 / 2</span>
+<button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+<button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+<span class="carousel__status" data-carousel-status aria-live="off">Accueil · 1 / 2</span>
+</div>
 </div>
 <ol class="pipeline" data-r="3"><li style="--k:0"><strong>Concevoir</strong>Dessiner la topologie</li><li style="--k:1"><strong>Configurer</strong>Régler les équipements</li><li style="--k:2"><strong>Superviser</strong>Suivre l'état du réseau</li></ol>
 <p class="lien" data-r="4"><a class="btn blanc" href="https://github.com/pauldjeuda/web_sdn" target="_blank" rel="noopener">Voir sur GitHub</a></p>
