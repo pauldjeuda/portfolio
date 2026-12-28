@@ -129,7 +129,15 @@
 <p class="rubrique" data-r="0">Projet, réseaux virtualisés</p>
 <h2 data-r="1">Web SDN Orchestration Platform</h2>
 <p data-r="2">Une plateforme web pour gérer tout un réseau virtualisé depuis un seul écran. L'administrateur n'a plus à intervenir sur chaque équipement : un contrôleur SDN central s'en charge.</p>
-<div class="carte blanche plan" data-r="2"><video class="film" muted loop playsinline preload="none" poster="assets/sdn.webp" data-poster="assets/sdn.webp" width="560" height="366" aria-label="Aperçu animé de la topologie SDN : trois switchs reliés à des machines virtuelles" data-src="assets/sdn.mp4"></video></div>
+<div class="carte blanche plan sdn-slider" data-r="2" data-sdn-slider role="region" aria-roledescription="carrousel" aria-label="Aperçu d’Atelier SDN">
+<div class="sdn-slider__viewport">
+<div class="sdn-slider__slide is-active" data-sdn-slide data-label="Accueil" role="group" aria-roledescription="diapositive" aria-label="1 sur 2 : Accueil" aria-hidden="false"><img src="assets/sdn-accueil.webp" width="560" height="504" alt="Page d’accueil d’Atelier SDN, avec l’état du réseau, ses équipements et son trafic" /></div>
+<div class="sdn-slider__slide" data-sdn-slide data-label="Topologie" role="group" aria-roledescription="diapositive" aria-label="2 sur 2 : Topologie" aria-hidden="true"><img src="assets/sdn-topologie.webp" width="560" height="366" alt="Éditeur de topologie d’Atelier SDN, avec trois switchs reliés à des machines virtuelles" /></div>
+</div>
+<button class="sdn-slider__arrow sdn-slider__arrow--prev" type="button" data-sdn-prev aria-label="Image précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+<button class="sdn-slider__arrow sdn-slider__arrow--next" type="button" data-sdn-next aria-label="Image suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+<span class="sdn-slider__status" data-sdn-status aria-live="off">Accueil · 1 / 2</span>
+</div>
 <ol class="pipeline" data-r="3"><li style="--k:0"><strong>Concevoir</strong>Dessiner la topologie</li><li style="--k:1"><strong>Configurer</strong>Régler les équipements</li><li style="--k:2"><strong>Superviser</strong>Suivre l'état du réseau</li></ol>
 <p class="lien" data-r="4"><a class="btn blanc" href="https://github.com/pauldjeuda/web_sdn" target="_blank" rel="noopener">Voir sur GitHub</a></p>
 </div>
@@ -254,5 +262,6 @@
 <div class="chargement" role="status"><p><b class="pct">0&nbsp;%</b><i><u></u></i>Paul Hervé Djeuda<br>Full stack et sécurité</p></div>
 <noscript><style>.chargement{display:none}</style></noscript>
 <script src="app.js" defer></script>
+<script src="slider.js" defer></script>
 </body>
 </html>
